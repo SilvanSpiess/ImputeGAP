@@ -11,6 +11,8 @@ build_script.txt
 *checkpoint.pth
 *saits_run.txt
 
+.pth
+
 # Local scripts (regardless of their directory)
 *runner_validation.py
 *runner_efeatures.py

@@ -3451,6 +3451,23 @@ class Imputation:
 
                 return self
 
+        
+        class SADI(BaseImputer):
+            
+
+            algorithm = "sadi"
+
+            def impute(self, user_def=True, params=None, tr_ratio=0.7):
+                
+
+                from imputegap.algorithms.sadi import sadi
+
+                params = self._define_parameters_imputers(params=params, user_def=user_def, task=self.task)
+
+                self.recov_data = sadi(incomp_data=self.incomp_data, tr_ratio=tr_ratio, logs=self.logs, verbose=self.verbose, **(params or {}))
+
+                return self
+
 
 
 

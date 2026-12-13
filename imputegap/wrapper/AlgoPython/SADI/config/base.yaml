@@ -1,0 +1,58 @@
+train: 
+    epochs: 1000 
+    batch_size: 16      # Maybe increase
+    lr: 1.0e-4          # Increase to 1.0e-3 if training takes too long
+     
+diffusion:
+    layers: 4        # Reduce to 2 if training takes too long
+    channels: 64
+    nheads: 8
+    diffusion_embedding_dim: 128
+    beta_start: 0.0001
+    beta_end:  0.5
+    num_steps: 50
+    schedule: "cosine"
+    is_fast: False
+
+model:
+    is_unconditional: 0
+    timeemb: 128
+    featureemb: 16
+    target_strategy: "mix" # noise mix
+    type: 'SAITS'
+    n_layers: 4
+    loss_weight_p: 1
+    loss_weight_f: 1
+    #d_time: 50             # Given during runtime
+    #n_feature: n_features  # Given during runtime
+    d_model:  1024    # temps=1024, reduce to 64 if trainng takes too long 256
+    d_inner: 512     # temps=512, 128
+    n_head: 8        # Reduce to 4 if training takes too long
+    d_k: 64          #len(given_features), reduce to 16 if trainng takes too long
+    d_v: 64          #len(given_features), reduce to 16 if trainng takes too long
+    dropout: 0.1
+    diagonal_attention_mask: False
+
+ablation: 
+    fde-choice: "fde-conv-multi"
+    fde-layers: 4
+    is_fde: True # FDE
+    weight_combine: True # wt comb
+    fde-no-mask: False
+    fde-diagonal: True
+    is_fde_2nd: False
+    fde-pos-enc: True
+    fde-time-pos-enc: False
+    reduce-type: 'linear'
+    embed-type: 'linear'
+    is_2nd_block: True # 2nd block
+    is-not-residual: False
+    res-block-mask: False
+    is-fde-loop: False
+    skip-connect-no-res-layer: False
+    enc-dec: False
+    is_stable: True
+    is_first: True
+    is_dual: False
+    res_connect_blocks: False
+    is-fde-linear: False

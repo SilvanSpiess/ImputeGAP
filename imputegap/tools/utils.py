@@ -1142,6 +1142,8 @@ def config_impute_algorithm(incomp_data, algorithm, task="default", use_cuda=0, 
         imputer = Imputation.DeepLearning.TimesNet(incomp_data)
     elif alg == "csdi":
         imputer = Imputation.DeepLearning.CSDI(incomp_data)
+    elif alg == "sadi":
+        imputer = Imputation.DeepLearning.SADI(incomp_data)
     elif alg == "moment":
         imputer = Imputation.LLMs.Moment(incomp_data)
 
@@ -4495,6 +4497,7 @@ def list_of_algorithms():
         "GPT4TS",
         "TimesNet",
         "CSDI",
+        "SADI",
         "Moment"
     ])
 
@@ -4846,6 +4849,7 @@ def list_of_algorithms_with_families(specify_family=None):
         "DeepLearning.BitGraph",
         "DeepLearning.SAITS",
         "DeepLearning.CSDI",
+        "DeepLearning.SADI",
         "DeepLearning.TimesNet",
         # "LLMs.NuwaTS",
         "LLMs.GPT4TS",

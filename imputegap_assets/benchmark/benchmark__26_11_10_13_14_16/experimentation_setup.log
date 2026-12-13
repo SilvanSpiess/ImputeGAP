@@ -1,0 +1,12 @@
+
+The benchmark has been called:
+	algorithms: ['CSDI', 'SAITS', 'GPT4TS', 'SADI']
+	datasets: ['drift']
+	patterns: ['mcar']
+	missing_percentages: [0.05, 0.1, 0.2, 0.4]
+	optimizer: default_params
+	normalizer: z_score
+	runs: 1
+	number max series: 200
+	number max values: 2000
+
